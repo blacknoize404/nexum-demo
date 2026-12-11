@@ -103,19 +103,5 @@ window.NX_DATOS = {
       incluye: ["Predicción de precios de su sector, con evidencia", "Emparejamiento y proveedores sugeridos", "Alertas semanales e informe mensual", "7 días de prueba de la IA especializada"] },
     { id: "empresarial", nombre: "Empresarial + IA especializada", lema: "Decide con tus propios datos", mes: 60, anio: 600, soloAnual: true,
       incluye: ["Predicción de sus propios productos e insumos", "Mapa de su cadena de suministro", "Plan de aprovechamiento de residuos e impacto", "Responsable de cuenta"] }
-  ],
-
-  // Vista de CETA: necesidades agregadas → contratos definidos (SIMULADO).
-  ceta: {
-    kpis: [
-      { cifra: "1 240", texto: "actores verificados en el piloto" },
-      { cifra: "318", texto: "necesidades sin oferta local" },
-      { cifra: "3", texto: "contratos definidos propuestos este mes" }
-    ],
-    necesidades: [
-      { necesidad: "Envases de cartón para alimentos", senal: "38 negocios lo piden · 12 imprentas con capacidad ociosa", contrato: "Diseño de una línea de cartonaje con cartón recuperado", tipo: "Servicio técnico + transferencia", estado: "Propuesto" },
-      { necesidad: "Piezas de repuesto importadas", senal: "21 talleres buscan sustituirlas · 4 tornerías verificadas", contrato: "Fabricación local de 6 piezas de alta rotación", tipo: "I+D aplicada", estado: "En negociación" },
-      { necesidad: "Residuos orgánicos de cafeterías", senal: "46 cafeterías los publican · sin comprador", contrato: "Estudio de compostaje para un consejo popular", tipo: "Estudio de factibilidad", estado: "Detectado" }
-    ]
-  }
+  ]
 };

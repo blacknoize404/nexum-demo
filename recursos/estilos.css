@@ -263,14 +263,10 @@ body.modo-captura .escenario { height: 100vh; }
 .plan .lista { flex: 1; margin-bottom: var(--espacio-m); font-size: 14px; }
 .plan--actual { background: var(--color-primarioClaro); }
 
-/* CETA */
 .tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabla th { text-align: left; font: var(--tipo-etiqueta); letter-spacing: .05em; text-transform: uppercase; color: var(--color-textoTenue); padding: 8px 10px; border-bottom: 2px solid var(--color-borde); }
 .tabla td { padding: 12px 10px; border-bottom: 1px solid var(--color-borde); vertical-align: top; }
 .tabla td b { display: block; }
-.flujo-ceta { display: flex; align-items: center; gap: var(--espacio-s); flex-wrap: wrap; margin-top: var(--espacio-m); }
-.flujo-ceta span { background: var(--color-primarioClaro); color: var(--color-primario); padding: 6px 12px; border-radius: 99px; font-weight: 600; font-size: 14px; }
-.flujo-ceta i { color: var(--color-textoTenue); font-style: normal; }
 
 /* Asistente: Pregúntale a Nexum */
 .asistente { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; }

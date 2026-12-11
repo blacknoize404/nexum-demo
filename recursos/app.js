@@ -73,8 +73,7 @@
     { id: "asistente", titulo: "Pregúntale a Nexum", corto: "Preguntar", icono: "micro", flotante: true },
     { id: "contratos", titulo: "Contratos", corto: "Contratos", icono: "contrato", desc: "Plantillas y firma con el bufete" },
     { id: "impacto", titulo: "Impacto", corto: "Impacto", icono: "hoja", desc: "Toneladas, vínculos y eficiencia" },
-    { id: "planes", titulo: "Planes", corto: "Planes", icono: "etiqueta", grupo: "Cuenta", desc: "Gratis · Básico · Avanzado · Empresarial" },
-    { id: "ceta", titulo: "Vista de CETA", corto: "CETA", icono: "edificio", grupo: "Empresa de interfaz", desc: "Necesidades del mercado → contratos definidos" }
+    { id: "planes", titulo: "Planes", corto: "Planes", icono: "etiqueta", grupo: "Cuenta", desc: "Gratis · Básico · Avanzado · Empresarial" }
   ];
   var masAbierto = false;
   function planNombre(id) { return D.planes.filter(function (p) { return p.id === id; })[0].nombre; }
@@ -198,14 +197,11 @@
   function ponerMas(abierto) { masAbierto = abierto; renderNav(); }
   function renderSuperior() {
     var p = PANTALLAS.filter(function (x) { return x.id === E.pantalla; })[0];
-    var ceta = E.pantalla === "ceta";
     $("#superior").innerHTML =
       '<img class="superior__logo-movil" src="recursos/logos/isotipo-azul.svg" alt="Nexum">' +
       '<h1 class="superior__titulo">' + p.titulo + "</h1>" +
       '<div class="superior__derecha"><span class="chip-demo">Demo · datos ficticios</span>' +
-      (ceta
-        ? '<div class="usuario"><div class="avatar">C</div><div class="usuario__texto"><div class="usuario__nombre">CETA S.A.</div><div class="usuario__plan">Empresa de interfaz</div></div></div>'
-        : '<div class="usuario"><div class="avatar">ML</div><div class="usuario__texto"><div class="usuario__nombre">' + D.negocio.nombre + '</div><div class="usuario__plan">' + (E.verificado ? "✓ Verificada · " : "") + "Plan " + planNombre(E.plan) + "</div></div></div>") +
+      ('<div class="usuario"><div class="avatar">ML</div><div class="usuario__texto"><div class="usuario__nombre">' + D.negocio.nombre + '</div><div class="usuario__plan">' + (E.verificado ? "✓ Verificada · " : "") + "Plan " + planNombre(E.plan) + "</div></div></div>") +
       "</div>";
   }
 
@@ -444,19 +440,6 @@
       "</div></div>";
   }
 
-  V.ceta = function () {
-    return '<div id="ceta"><p class="vista__intro">CETA ve las necesidades <b>agregadas y anónimas</b> del mercado y las convierte en <b>contratos definidos</b> de servicios expertos. Cifras del piloto: <span class="sim">simuladas 🔴</span></p>' +
-      '<div class="rejilla rejilla--3">' + D.ceta.kpis.map(function (k) { return '<div class="tarjeta"><span class="cifra">' + k.cifra + '</span><p class="pequeno tenue" style="margin:4px 0 0">' + k.texto + "</p></div>"; }).join("") + "</div>" +
-      '<div class="tarjeta" style="margin-top:24px" id="tablaCeta"><div class="tarjeta__cab"><div><p class="etiqueta">De la necesidad al contrato</p><h3>Contratos definidos que nacen de Nexum</h3></div></div>' +
-      '<div style="overflow-x:auto"><table class="tabla"><thead><tr><th>Necesidad detectada</th><th>Contrato definido para CETA</th><th>Tipo</th><th>Estado</th></tr></thead><tbody>' +
-      D.ceta.necesidades.map(function (n) {
-        var cls = n.estado === "Propuesto" ? "insignia--info" : n.estado === "En negociación" ? "insignia--pend" : "insignia--neutra";
-        return "<tr><td><b>" + n.necesidad + '</b><span class="pequeno tenue">' + n.senal + "</span></td><td>" + n.contrato + "</td><td>" + n.tipo + '</td><td><span class="insignia ' + cls + '">' + n.estado + "</span></td></tr>";
-      }).join("") + "</tbody></table></div>" +
-      '<div class="flujo-ceta"><span>Negocios publican</span><i>→</i><span>Nexum agrega</span><i>→</i><span>CETA define el contrato</span><i>→</i><span>Expertos lo ejecutan</span></div></div>' +
-      '<div class="tarjeta" style="margin-top:24px"><p class="etiqueta">Mercado del piloto</p><p style="margin:0"><span class="real">Dato real 🟡</span> ' + D.reales.mipymes.texto + '</p><div class="fuente"><strong>Fuente:</strong> ' + D.reales.mipymes.fuente + "</div></div></div>";
-  };
-
   /* ---------- Gráfico de precio (SVG con cruz y tooltip) ---------- */
   function graficoPrecio() {
     var cont = $("#graficoPrecio"); if (!cont) return;
@@ -597,8 +580,7 @@
     { p: "contratos", o: "#papel", t: "5 · Contrato con plantilla", x: "Usa una plantilla que subió otra empresa: los datos se rellenan solos.", a: function () { callar(); E.plantilla = "suministro"; } },
     { p: "contratos", o: "#registroOperacion", t: "Operación registrada", x: "52 800 CUP en 12 entregas. Nexum cobra el 2 %, con mínimo de 1 USD: 1 056 CUP.", a: function () { firmar(); } },
     { p: "impacto", o: "#pilares", t: "6 · Impacto en tres pilares", x: "Toneladas reutilizadas, actores encadenados e importaciones sustituidas: el mismo circuito de datos bien cerrado." },
-    { p: "planes", o: "#planes", t: "7 · Planes", x: "Gratis para entrar; 5, 15 y 60 USD al mes según cuánta inteligencia necesite cada negocio." },
-    { p: "ceta", o: "#tablaCeta", t: "Y para CETA", x: "Las necesidades agregadas del mercado se convierten en contratos definidos de servicios expertos." }
+    { p: "planes", o: "#planes", t: "7 · Planes", x: "Gratis para entrar; 5, 15 y 60 USD al mes según cuánta inteligencia necesite cada negocio." }
   ];
   var tour = { activo: false, i: 0 };
   function tourIr(i) {
