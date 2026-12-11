@@ -79,9 +79,9 @@ window.NX_DATOS = {
   ],
 
   plantillas: [
-    { id: "suministro", nombre: "Contrato de suministro de material reciclable", autor: "Subida por una imprenta de Boyeros", usos: 37, valoracion: 4.8 },
-    { id: "compraventa", nombre: "Compraventa de materia prima entre mipymes", autor: "Subida por un bufete socio", usos: 112, valoracion: 4.6 },
-    { id: "servicio", nombre: "Prestación de servicios de transporte de carga", autor: "Subida por una cooperativa de transporte", usos: 54, valoracion: 4.5 }
+    { id: "suministro", nombre: "Contrato de suministro de material reciclable", autor: "Subida por tu negocio", usos: 6 },
+    { id: "compraventa", nombre: "Compraventa de materia prima entre mipymes", autor: "Subida por tu negocio", usos: 4 },
+    { id: "servicio", nombre: "Prestación de servicios de transporte de carga", autor: "Subida por tu negocio", usos: 2 }
   ],
 
   contrato: { meses: 12, kgMes: 400, precio: 11 }, // operación del caso (simulada)
@@ -96,7 +96,7 @@ window.NX_DATOS = {
 
   planes: [
     { id: "gratis", nombre: "Gratis", lema: "Entra al mercado", mes: 0, anio: 0,
-      incluye: ["Ficha verificada en el catálogo", "Hasta 10 publicaciones (productos, servicios o residuos)", "Alertas básicas de coincidencia", "Biblioteca de plantillas de contrato"] },
+      incluye: ["Ficha verificada en el catálogo", "Hasta 10 publicaciones (productos, servicios o residuos)", "Alertas básicas de coincidencia", "Tus propias plantillas de contrato"] },
     { id: "basico", nombre: "Básico", lema: "Hazte visible y encuentra", mes: 5, anio: 50,
       incluye: ["Publicaciones sin límite", "Buscador con filtros y contacto directo", "Precios de referencia oficiales y tasa del día", "Centro de ayuda y chat de soporte"] },
     { id: "avanzado", nombre: "Avanzado + IA general", lema: "Entiende tu mercado", mes: 15, anio: 150, destacado: true,

@@ -360,9 +360,9 @@
     var c = D.contrato, total = c.meses * c.kgMes * c.precio, usd = total / D.tasa;
     var comUsd = Math.max(usd >= 5000 ? usd * 0.01 : usd * 0.02, 1), comCup = comUsd * D.tasa;
     var lista = D.plantillas.map(function (p) {
-      return '<button class="plantilla' + (E.plantilla === p.id ? " activa" : "") + '" data-accion="plantilla" data-valor="' + p.id + '"><div><b>' + p.nombre + '</b><div class="pequeno tenue">' + p.autor + " · usada " + p.usos + ' veces</div></div><span class="pequeno">★ ' + fmt(p.valoracion, 1) + "</span></button>";
+      return '<button class="plantilla' + (E.plantilla === p.id ? " activa" : "") + '" data-accion="plantilla" data-valor="' + p.id + '"><div><b>' + p.nombre + '</b><div class="pequeno tenue">' + p.autor + " · usada " + p.usos + ' veces</div></div></button>';
     }).join("");
-    var papel = !E.plantilla ? '<div class="vacio">Elige una plantilla de la biblioteca: las suben y las rellenan las propias empresas.</div>' :
+    var papel = !E.plantilla ? '<div class="vacio">Elige una de tus plantillas: tu negocio las sube y solo tú las usas.</div>' :
       '<div class="papel" id="papel"><h4>Contrato de suministro de material reciclable</h4>' +
       '<p>De una parte, <span class="relleno">' + D.negocio.nombre + '</span>, mipyme verificada en Nexum, en lo adelante EL SUMINISTRADOR; y de la otra, <span class="relleno">Imprenta Papel Vivo</span>, mipyme verificada en Nexum, en lo adelante EL CLIENTE.</p>' +
       "<p><b>Objeto.</b> Entrega de <span class=\"relleno\">" + c.kgMes + ' kg</span> mensuales de <span class="relleno">cartón corrugado y papel kraft limpio y seco</span>, en pacas atadas.</p>' +
@@ -380,8 +380,8 @@
       (E.bufete ? dato("Revisión del bufete", "15 USD") : "") +
       '<p class="pequeno tenue" style="margin:8px 0 0">Regla: 2 % con mínimo de 1 USD por operación; 1 % desde 5 000 USD. Se cobra en CUP a la tasa oficial del día (aquí, ' + fmt(D.tasa) + ' CUP/USD). Precio y volumen simulados.</p>' +
       '<div class="fuente"><span class="real">Dato real 🟢/🟡</span> ' + D.reales.comisiones.texto + " <strong>Fuente:</strong> " + D.reales.comisiones.fuente + "</div></div>";
-    return '<p class="vista__intro">Biblioteca colaborativa de plantillas, en todos los planes: cuantas más empresas suben las suyas, más vale para todas.</p>' +
-      '<div class="rejilla rejilla--2" style="align-items:start"><div class="tarjeta"><div class="tarjeta__cab"><div><p class="etiqueta">Biblioteca de plantillas</p><h3>Elige una plantilla</h3></div><button class="boton boton--secundario boton--chico">' + ico("subir") + "Subir</button></div>" + lista + "</div>" +
+    return '<p class="vista__intro">Tus propias plantillas de contrato, en todos los planes: las subes una vez y las rellenas en cada operación. Solo las usa tu negocio.</p>' +
+      '<div class="rejilla rejilla--2" style="align-items:start"><div class="tarjeta"><div class="tarjeta__cab"><div><p class="etiqueta">Mis plantillas</p><h3>Elige una plantilla</h3></div><button class="boton boton--secundario boton--chico">' + ico("subir") + "Subir</button></div>" + lista + "</div>" +
       "<div>" + papel + registro + "</div></div>";
   };
 
@@ -577,7 +577,7 @@
     { p: "mercado", o: "#tarjetaMapa", t: "La cadena se cierra", x: "La imprenta convierte el cartón en cajas y se las vende a la confitería. El residuo vuelve como insumo." },
     { p: "asistente", o: "#asistente", t: "Pregúntale a Nexum, con la voz", x: "En el móvil pregunta en sus palabras y la respuesta se lee en voz alta. Responde la IA general.", a: function () { if (!E.chat.some(function (m) { return m.clave === "carton"; })) setTimeout(function () { dictar(); }, 150); } },
     { p: "asistente", o: "#asistente", t: "IA general frente a especializada", x: "La general dice qué pasa en el mercado; la especializada, con sus datos, qué le conviene a ella.", a: function () { if (!E.chat.some(function (m) { return m.clave === "margen"; })) setTimeout(function () { dictar(); }, 150); } },
-    { p: "contratos", o: "#papel", t: "5 · Contrato con plantilla", x: "Usa una plantilla que subió otra empresa: los datos se rellenan solos.", a: function () { callar(); E.plantilla = "suministro"; } },
+    { p: "contratos", o: "#papel", t: "5 · Contrato con plantilla", x: "Usa una plantilla que la propia empresa subió: los datos se rellenan solos.", a: function () { callar(); E.plantilla = "suministro"; } },
     { p: "contratos", o: "#registroOperacion", t: "Operación registrada", x: "52 800 CUP en 12 entregas. Nexum cobra el 2 %, con mínimo de 1 USD: 1 056 CUP.", a: function () { firmar(); } },
     { p: "impacto", o: "#pilares", t: "6 · Impacto en tres pilares", x: "Toneladas reutilizadas, actores encadenados e importaciones sustituidas: el mismo circuito de datos bien cerrado." },
     { p: "planes", o: "#planes", t: "7 · Planes", x: "Gratis para entrar; 5, 15 y 60 USD al mes según cuánta inteligencia necesite cada negocio." }
