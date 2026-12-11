@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexum · Demo</title>
+<link rel="icon" href="recursos/logos/isotipo-azul.svg" type="image/svg+xml">
+<link rel="stylesheet" href="recursos/fuente.css">
+<link rel="stylesheet" href="recursos/tokens.css">
+<link rel="stylesheet" href="recursos/estilos.css">
+</head>
+<body>
+  <!-- Barra de la demo (no es parte del producto) -->
+  <header class="barra-demo" id="barraDemo">
+    <div class="barra-demo__marca">
+      <img src="recursos/logos/isotipo-blanco.svg" alt="" width="18" height="25">
+      <span><strong>Nexum</strong> · demo navegable</span>
+      <span class="aviso-demo">Datos de demostración · negocios y personas ficticios</span>
+    </div>
+    <div class="barra-demo__controles">
+      <div class="conmutador" role="group" aria-label="Vista">
+        <button type="button" data-accion="modo" data-valor="escritorio" class="activo">Escritorio</button>
+        <button type="button" data-accion="modo" data-valor="movil">Móvil</button>
+      </div>
+      <button type="button" class="boton-demo" data-accion="reiniciar" title="Vuelve al estado inicial del caso">Reiniciar</button>
+      <button type="button" class="boton-demo boton-demo--acento" data-accion="recorrido">▶ Recorrido guiado</button>
+    </div>
+  </header>
+
+  <main class="escenario" id="escenario">
+    <div class="marco" id="marco">
+      <div class="contenedor-app" id="contenedorApp">
+        <div class="app" id="app">
+          <nav class="lateral" id="lateral" aria-label="Secciones"></nav>
+          <div class="cuerpo">
+            <header class="superior" id="superior"></header>
+            <section class="vista" id="vista" tabindex="-1"></section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Recorrido guiado -->
+  <div class="foco" id="foco" hidden></div>
+  <aside class="leyenda" id="leyenda" hidden aria-live="polite">
+    <div class="leyenda__paso" id="leyendaPaso"></div>
+    <h2 class="leyenda__titulo" id="leyendaTitulo"></h2>
+    <p class="leyenda__texto" id="leyendaTexto"></p>
+    <div class="leyenda__controles">
+      <button type="button" data-accion="tour-salir" class="enlace">Salir (Esc)</button>
+      <span class="leyenda__teclas">← → o espacio</span>
+      <button type="button" data-accion="tour-atras" class="boton boton--secundario boton--chico">Atrás</button>
+      <button type="button" data-accion="tour-siguiente" class="boton boton--chico" id="leyendaSiguiente">Siguiente</button>
+    </div>
+  </aside>
+
+  <script src="recursos/datos.js"></script>
+  <script src="recursos/app.js"></script>
+</body>
+</html>
