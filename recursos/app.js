@@ -37,7 +37,10 @@
     flecha: "M5 12h14 M13 6l6 6-6 6",
     sync: "M20 11a8 8 0 0 0-14.3-4.3L4 8 M4 4v4h4 M4 13a8 8 0 0 0 14.3 4.3L20 16 M20 20v-4h-4",
     reloj: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2",
-    subir: "M12 16V4 M6 10l6-6 6 6 M4 20h16"
+    subir: "M12 16V4 M6 10l6-6 6 6 M4 20h16",
+    mas: "M4 6h16 M4 12h16 M4 18h16",
+    derecha: "M9 6l6 6-6 6",
+    cerrar: "M6 6l12 12 M18 6L6 18"
   };
   function ico(n, cls) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + '><path d="' + P[n] + '"/></svg>';
@@ -61,17 +64,19 @@
   var E = INICIAL();
 
   var PANTALLAS = [
-    { id: "inicio", titulo: "Inicio", corto: "Inicio", icono: "inicio", grupo: "Mi negocio" },
-    { id: "registro", titulo: "Auditoría de ingreso", corto: "Auditoría", icono: "escudo" },
-    { id: "fichas", titulo: "Mis fichas", corto: "Fichas", icono: "caja" },
-    { id: "coincidencias", titulo: "Coincidencias", corto: "Alertas", icono: "campana" },
-    { id: "mercado", titulo: "Mercado e IA", corto: "Mercado", icono: "grafico" },
-    { id: "asistente", titulo: "Pregúntale a Nexum", corto: "Preguntar", icono: "micro" },
-    { id: "contratos", titulo: "Contratos", corto: "Contratos", icono: "contrato" },
-    { id: "impacto", titulo: "Impacto", corto: "Impacto", icono: "hoja" },
-    { id: "planes", titulo: "Planes", corto: "Planes", icono: "etiqueta", grupo: "Cuenta" },
-    { id: "ceta", titulo: "Vista de CETA", corto: "CETA", icono: "edificio", grupo: "Empresa de interfaz" }
+    // principal: pestaña de la barra inferior en móvil; el resto va en la hoja «Más» (el asistente, en el botón flotante)
+    { id: "inicio", titulo: "Inicio", corto: "Inicio", icono: "inicio", grupo: "Mi negocio", principal: true },
+    { id: "registro", titulo: "Auditoría de ingreso", corto: "Auditoría", icono: "escudo", desc: "Verificación obligatoria del bufete socio" },
+    { id: "fichas", titulo: "Mis fichas", corto: "Fichas", icono: "caja", principal: true },
+    { id: "coincidencias", titulo: "Coincidencias", corto: "Alertas", icono: "campana", principal: true },
+    { id: "mercado", titulo: "Mercado e IA", corto: "Mercado", icono: "grafico", principal: true },
+    { id: "asistente", titulo: "Pregúntale a Nexum", corto: "Preguntar", icono: "micro", flotante: true },
+    { id: "contratos", titulo: "Contratos", corto: "Contratos", icono: "contrato", desc: "Plantillas y firma con el bufete" },
+    { id: "impacto", titulo: "Impacto", corto: "Impacto", icono: "hoja", desc: "Toneladas, vínculos y eficiencia" },
+    { id: "planes", titulo: "Planes", corto: "Planes", icono: "etiqueta", grupo: "Cuenta", desc: "Gratis · Básico · Avanzado · Empresarial" },
+    { id: "ceta", titulo: "Vista de CETA", corto: "CETA", icono: "edificio", grupo: "Empresa de interfaz", desc: "Necesidades del mercado → contratos definidos" }
   ];
+  var masAbierto = false;
   function planNombre(id) { return D.planes.filter(function (p) { return p.id === id; })[0].nombre; }
   function fichaPorId(id) { return D.fichas.filter(function (f) { return f.id === id; })[0]; }
   function alertasVisibles() { return D.coincidencias.filter(function (c) { return E.publicadas.indexOf(c.ficha) >= 0; }); }
@@ -159,12 +164,38 @@
       if (p.grupo) html += '<div class="lateral__grupo">' + p.grupo + "</div>";
       var punto = "";
       if (p.id === "coincidencias" && alertasVisibles().length) punto = '<span class="nav-item__punto">' + alertasVisibles().length + "</span>";
-      html += '<button type="button" class="nav-item' + (E.pantalla === p.id ? " activo" : "") + '" data-accion="ir" data-valor="' + p.id + '" id="nav-' + p.id + '" title="' + p.titulo + '">' + ico(p.icono) +
+      html += '<button type="button" class="nav-item' + (p.principal ? "" : " nav-sec") + (E.pantalla === p.id ? " activo" : "") + '" data-accion="ir" data-valor="' + p.id + '" id="nav-' + p.id + '" title="' + p.titulo + '">' + ico(p.icono) +
         '<span class="nav-larga">' + p.titulo + '</span><span class="nav-corta">' + p.corto + "</span>" + punto + "</button>";
     });
+    // Solo en móvil: pestaña «Más» (activa si la pantalla actual no es principal)
+    var actual = PANTALLAS.filter(function (x) { return x.id === E.pantalla; })[0] || PANTALLAS[0];
+    html += '<button type="button" class="nav-item nav-mas' + (masAbierto || !actual.principal && !actual.flotante ? " activo" : "") + '" data-accion="mas" aria-haspopup="dialog" aria-expanded="' + masAbierto + '">' + ico("mas") + '<span class="nav-corta">Más</span></button>';
     html += '<div class="lateral__pie">' + ico("sync").replace("<svg", '<svg style="width:14px;height:14px;vertical-align:-2px"') + " Sincronizado · funciona sin conexión</div>";
     $("#lateral").innerHTML = html;
+    renderMovil();
   }
+  /* Botón flotante del asistente y hoja «Más» (solo se ven en el diseño móvil) */
+  function renderMovil() {
+    var cont = $("#extrasMovil");
+    if (!cont) { cont = document.createElement("div"); cont.id = "extrasMovil"; cont.className = "solo-movil"; $("#app").appendChild(cont); }
+    var html = E.pantalla === "asistente" ? "" :
+      '<button type="button" class="fab" data-accion="ir" data-valor="asistente" aria-label="Pregúntale a Nexum" title="Pregúntale a Nexum">' + ico("micro") + "</button>";
+    if (masAbierto) {
+      var filas = "";
+      PANTALLAS.filter(function (p) { return !p.principal && !p.flotante; }).forEach(function (p) {
+        if (p.grupo) filas += '<p class="hoja__grupo">' + p.grupo + "</p>";
+        var estado = p.id === "registro" ? (E.verificado ? '<span class="insignia insignia--ok">Verificada</span>' : '<span class="insignia insignia--pend">Pendiente</span>') : "";
+        filas += '<button type="button" class="hoja__item' + (E.pantalla === p.id ? " activo" : "") + '" data-accion="ir" data-valor="' + p.id + '">' +
+          '<span class="hoja__icono">' + ico(p.icono) + '</span><span class="hoja__texto"><b>' + p.titulo + "</b><small>" + p.desc + "</small></span>" + estado + ico("derecha", "hoja__flecha") + "</button>";
+      });
+      html += '<div class="hoja-fondo" data-accion="mas-cerrar"></div>' +
+        '<div class="hoja" role="dialog" aria-label="Más secciones"><div class="hoja__asa"></div>' +
+        '<div class="hoja__cab"><h3>Más</h3><button type="button" class="hoja__cerrar" data-accion="mas-cerrar" aria-label="Cerrar">' + ico("cerrar") + "</button></div>" +
+        filas + "</div>";
+    }
+    cont.innerHTML = html;
+  }
+  function ponerMas(abierto) { masAbierto = abierto; renderNav(); }
   function renderSuperior() {
     var p = PANTALLAS.filter(function (x) { return x.id === E.pantalla; })[0];
     var ceta = E.pantalla === "ceta";
@@ -479,6 +510,7 @@
   }
   function ir(p, sinHash) {
     if (!V[p]) p = "inicio";
+    masAbierto = false;
     var cambio = E.pantalla !== p;
     E.pantalla = p;
     if (!sinHash && location.hash !== "#" + p) history.replaceState(null, "", "#" + p);
@@ -626,6 +658,8 @@
     if (b.tagName === "INPUT") return; // casillas: se manejan en change
     switch (a) {
       case "ir": ir(v); break;
+      case "mas": ponerMas(!masAbierto); break;
+      case "mas-cerrar": ponerMas(false); break;
       case "modo": ponerModo(v); break;
       case "reiniciar": tourSalir(); callar(); clearInterval(tAud); E = INICIAL(); ir("inicio"); avisar("Demo reiniciada"); break;
       case "recorrido": tourEmpezar(); break;
@@ -656,6 +690,7 @@
     preguntar(null, t);
   });
   document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && masAbierto) { ponerMas(false); return; }
     if (!tour.activo) return;
     if (ev.target.tagName === "INPUT") return;
     if (ev.key === "ArrowRight" || ev.key === " " || ev.key === "PageDown") { ev.preventDefault(); tourIr(tour.i + 1); }

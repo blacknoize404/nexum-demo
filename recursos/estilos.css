@@ -396,6 +396,53 @@ body.modo-movil .leyenda { left: calc(50% + 260px); right: auto; bottom: auto; t
 }
 @container app (min-width: 701px) { .solo-movil { display: none !important; } }
 
+/* ---------- Navegación móvil: 4 pestañas + «Más», asistente en botón flotante ---------- */
+.app { position: relative; }
+.nav-item.nav-mas { display: none; }
+@container app (max-width: 700px) {
+  .lateral { overflow: hidden; justify-content: space-around; }
+  .nav-item { flex: 1 1 0; min-width: 0; }
+  .nav-item.nav-sec { display: none; }
+  .nav-item.nav-mas { display: flex; }
+  .nav-item .nav-item__punto { left: calc(50% + 4px); right: auto; }
+  .vista { padding-bottom: 92px; } /* que el botón flotante no tape el final */
+
+  .fab {
+    position: absolute; right: 16px; bottom: 84px; z-index: 15;
+    width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+    background: var(--color-acento); color: var(--color-tinta);
+    box-shadow: 0 8px 20px rgba(23,37,79,.28);
+  }
+  .fab svg { width: 26px; height: 26px; }
+
+  .hoja-fondo { position: absolute; inset: 0; z-index: 20; background: rgba(13,20,48,.45); animation: aparecer .2s ease; }
+  .hoja {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; max-height: 82%; overflow-y: auto;
+    background: var(--color-fondo); border-radius: 20px 20px 0 0; padding: 8px 16px 20px;
+    box-shadow: 0 -10px 30px rgba(13,20,48,.25); animation: subir .22s ease;
+  }
+  .hoja__asa { width: 40px; height: 4px; border-radius: 2px; background: var(--color-borde); margin: 0 auto 8px; }
+  .hoja__cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .hoja__cab h3 { margin: 0; font: var(--tipo-encabezado); color: var(--color-primario); }
+  .hoja__cerrar { border: 0; background: var(--color-fondoSuave); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--color-textoSecundario); }
+  .hoja__cerrar svg { width: 16px; height: 16px; }
+  .hoja__grupo { font: var(--tipo-etiqueta); letter-spacing: .06em; text-transform: uppercase; color: var(--color-secundarioTexto); margin: 14px 0 4px; }
+  .hoja__item {
+    display: grid; grid-template-columns: 40px 1fr auto 16px; align-items: center; gap: 12px; width: 100%;
+    padding: 10px 4px; border: 0; border-bottom: 1px solid var(--color-borde); background: transparent; text-align: left; cursor: pointer; color: var(--color-tinta);
+  }
+  .hoja__item:last-child { border-bottom: 0; }
+  .hoja__item.activo .hoja__icono { background: var(--color-primario); color: var(--color-blanco); }
+  .hoja__icono { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--color-primarioClaro); color: var(--color-primario); }
+  .hoja__icono svg { width: 20px; height: 20px; }
+  .hoja__texto b { display: block; font-weight: 600; line-height: 1.25; }
+  .hoja__texto small { display: block; font: var(--tipo-textoPequeno); color: var(--color-textoTenue); }
+  .hoja__flecha { width: 16px; height: 16px; color: var(--color-textoTenue); }
+}
+@keyframes subir { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
 @media (max-width: 760px) {
   .aviso-demo, .barra-demo__marca span:not(.aviso-demo) { display: none; }
   .barra-demo { padding: 6px 10px; }
